@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аудиоинструкция</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+    }
+    button {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #0057B8;
+      color: #fff;
+      font-size: 36px;
+      font-family: sans-serif;
+      cursor: pointer;
+    }
+    button.playing {
+      background: #B8002E;
+    }
+  </style>
+</head>
+<body>
+  <button id="btn" aria-label="Включить или остановить аудиоинструкцию">Слушать инструкцию</button>
+  <audio id="audio" src="instruction.mp3" preload="auto"></audio>
+
+  <script>
+    const btn = document.getElementById('btn');
+    const audio = document.getElementById('audio');
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play();
+        btn.textContent = 'Остановить';
+        btn.classList.add('playing');
+      } else {
+        audio.pause();
+        btn.textContent = 'Слушать инструкцию';
+        btn.classList.remove('playing');
+      }
+    });
+
+    audio.addEventListener('ended', () => {
+      btn.textContent = 'Слушать инструкцию';
+      btn.classList.remove('playing');
+    });
+  </script>
+</body>
+</html>
